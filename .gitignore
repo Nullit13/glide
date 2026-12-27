@@ -24,3 +24,5 @@ config.broken.json
 Thumbs.db
 telegram.json
 *.spec
+
+.upgrade_backup/
