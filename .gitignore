@@ -4,25 +4,28 @@ __pycache__/
 .pytest_cache/
 .venv/
 venv/
-build/
-dist/
 *.egg-info/
 
-# Local data and secrets. The real config.json lives in your app data folder,
-# these lines only protect against copying it into the repository.
+# PyInstaller & release staging
+build/
+dist/
+*.spec
+release-*/
+release-v2.0.0/
+.upgrade_backup/
+
+# Local data, logs, and secrets
+# (The real config.json lives in your app data folder; these protect against committing local copies.)
 config.json
 config.broken.json
+telegram.json
 .env
 *.log
 *.jsonl
 
-# Archives, editors, operating systems
+# Archives, editors, and OS files
 *.zip
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
-telegram.json
-*.spec
-
-.upgrade_backup/
