@@ -1,0 +1,23 @@
+{
+  "existing": [
+    "README.md",
+    "actions.py",
+    "config.py",
+    "gemini_agent.py",
+    "live_agent.py",
+    "platform_utils.py",
+    "requirements.txt",
+    "safety.py",
+    "screen_controller.py",
+    "tests/conftest.py",
+    "tests/test_core.py",
+    "tool_executor.py",
+    ".env"
+  ],
+  "created": [
+    "doctor.py",
+    "steplog.py",
+    "uia.py"
+  ],
+  "marker_existed": true
+}

@@ -2,10 +2,10 @@ from __future__ import annotations
 
 import pytest
 
-from screenpilot.security.intent import wants_screen_control
-from screenpilot.security.safety import assess
-from screenpilot.security.safety import assess_command
-from screenpilot.security.safety import needs_confirmation
+from glide.security.intent import wants_screen_control
+from glide.security.safety import assess
+from glide.security.safety import assess_command
+from glide.security.safety import needs_confirmation
 
 
 def test_assess_flags_risky_targets():
@@ -122,5 +122,5 @@ def test_screen_intent_detection(task, expected):
 
 
 def test_commands_touching_the_config_file_are_blocked():
-    for command in ('notepad "$env:APPDATA\\ScreenPilot\\config.json"', "cat ~/.config/screenpilot/config.json"):
+    for command in ('notepad "$env:APPDATA\\Glide\\config.json"', "cat ~/.config/glide/config.json"):
         assert assess_command(command).blocked

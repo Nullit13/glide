@@ -5,13 +5,13 @@ import time
 
 from PIL import Image
 
-from screenpilot import steplog
-from screenpilot.agent import executor as tool_executor
-from screenpilot.agent.declarations import build_tool
-from screenpilot.config import Settings
-from screenpilot.desktop import uia
-from screenpilot.desktop.screen import ScreenController
-from screenpilot.security.consent import ConsentGate
+from glide import steplog
+from glide.agent import executor as tool_executor
+from glide.agent.declarations import build_tool
+from glide.config import Settings
+from glide.desktop import uia
+from glide.desktop.screen import ScreenController
+from glide.security.consent import ConsentGate
 from helpers import FakeController, Recorder
 
 
@@ -71,8 +71,8 @@ def test_tool_declarations_respect_flags():
 
     full = names(True, True)
     assert {"run_command", "take_screenshot", "click_at", "type_text", "hotkey", "scroll", "wait", "done", "move_to", "drag"} <= full
-    assert names(False, True) == {"wait", "done", "take_screenshot", "run_command", "read_ui"} | {"draw_shape", "highlight_element", "show_text", "clear_drawings", "tictactoe"}
-    assert names(False, False) == {"wait", "done", "take_screenshot", "read_ui"} | {"draw_shape", "highlight_element", "show_text", "clear_drawings", "tictactoe"}
+    assert names(False, True) == {"wait", "done", "take_screenshot", "run_command", "read_ui"} | {"draw_shape", "highlight_element", "show_text", "show_panel", "clear_drawings", "tictactoe"}
+    assert names(False, False) == {"wait", "done", "take_screenshot", "read_ui"} | {"draw_shape", "highlight_element", "show_text", "show_panel", "clear_drawings", "tictactoe"}
     shot = [d for d in build_tool(True, True).function_declarations if d.name == "take_screenshot"][0]
     assert shot.parameters is None
 
@@ -305,8 +305,8 @@ def test_marks_are_drawn_on_frames():
 
 
 def test_step_log_writes_json_lines(monkeypatch, tmp_path):
-    monkeypatch.delenv("SCREENPILOT_NO_STEPLOG", raising=False)
-    from screenpilot import config
+    monkeypatch.delenv("GLIDE_NO_STEPLOG", raising=False)
+    from glide import config
 
     monkeypatch.setattr(config, "USER_DIR", tmp_path)
     steplog.record({"tool": "click_at", "status": "ok"})
@@ -353,7 +353,7 @@ class CalibrationController:
 
 
 def test_doctor_calibration_survives_the_corner_failsafe_and_restores_it(monkeypatch):
-    from screenpilot.diagnostics import doctor
+    from glide.diagnostics import doctor
 
     monkeypatch.setattr(doctor, "ScreenController", CalibrationController)
     assert doctor.calibrate() == 0

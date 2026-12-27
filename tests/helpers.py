@@ -8,10 +8,10 @@ import time
 
 from google.genai import types
 
-from screenpilot.agent.live import LiveAgent
-from screenpilot.config import Settings
-from screenpilot.desktop.screen import Frame
-from screenpilot.security.consent import ConsentGate
+from glide.agent.live import LiveAgent
+from glide.config import Settings
+from glide.desktop.screen import Frame
+from glide.security.consent import ConsentGate
 
 
 LOUD = b"\xff\x3f" * 512
@@ -32,7 +32,7 @@ class FakeController:
         self.captures += 1
         return self._frame()
 
-    def capture_stable(self, stop):
+    def capture_stable(self, stop, before=None):
         self.captures += 1
         self.stable_captures += 1
         return self._frame()
@@ -184,7 +184,7 @@ class SessionRecorder(Recorder):
 
 
 def make_session(turns, mic=None, granted=False, **overrides):
-    from screenpilot.agent.session import OpenMicSession
+    from glide.agent.session import OpenMicSession
 
     settings = Settings(settle_min_seconds=0.0, settle_max_seconds=0.0, **overrides)
     gate = ConsentGate()

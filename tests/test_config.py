@@ -4,13 +4,13 @@ import json
 
 import pytest
 
-from screenpilot import config
-from screenpilot.config import Settings
+from glide import config
+from glide.config import Settings
 
 
 @pytest.fixture(autouse=True)
 def home(monkeypatch, tmp_path):
-    monkeypatch.setattr(config, "USER_DIR", tmp_path / "ScreenPilot")
+    monkeypatch.setattr(config, "USER_DIR", tmp_path / "Glide")
 
 
 def test_first_start_creates_the_file_with_defaults():

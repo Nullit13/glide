@@ -15,7 +15,6 @@ config.broken.json
 .env
 *.log
 *.jsonl
-.upgrade_backup
 
 # Archives, editors, operating systems
 *.zip
@@ -23,3 +22,5 @@ config.broken.json
 .idea/
 .DS_Store
 Thumbs.db
+telegram.json
+*.spec

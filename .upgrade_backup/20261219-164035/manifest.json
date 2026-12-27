@@ -1,0 +1,25 @@
+{
+  "existing": [
+    "README.md",
+    "config.py",
+    "doctor.py",
+    "gemini_agent.py",
+    "hotkeys.py",
+    "live_agent.py",
+    "main.py",
+    "models.py",
+    "overlay_ui.py",
+    "requirements.txt",
+    "screen_controller.py",
+    "tests/test_core.py",
+    "theme.py",
+    "tool_executor.py",
+    "visualizer.py",
+    "widgets.py",
+    ".env"
+  ],
+  "created": [
+    "voice.py"
+  ],
+  "marker_existed": true
+}

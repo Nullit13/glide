@@ -4,12 +4,12 @@ import pytest
 from contextlib import asynccontextmanager
 import time
 
-from screenpilot.agent import executor as executor_module
-from screenpilot.agent.live import LiveAgent
-from screenpilot.config import Settings
-from screenpilot.desktop.screen import Frame
-from screenpilot.security.consent import ConsentGate
-from screenpilot.agent.session import OpenMicSession
+from glide.agent import executor as executor_module
+from glide.agent.live import LiveAgent
+from glide.config import Settings
+from glide.desktop.screen import Frame
+from glide.security.consent import ConsentGate
+from glide.agent.session import OpenMicSession
 from helpers import FakeController, FakeMic, GatedTurn, LOUD, LiveClient, LiveSession, QUIET, SessionRecorder, finish, heard, make_session, run_calls, server_message, shell_sleep, tool_message, wait_until
 
 
@@ -129,13 +129,13 @@ def test_step_limit_blocks_runaway_actions_until_the_user_speaks():
 
 
 def test_voice_prompt_and_config_enable_audio_and_transcription():
-    from screenpilot.agent.prompt import build_system_prompt
+    from glide.agent.prompt import build_system_prompt
 
     gate = ConsentGate()
     agent = LiveAgent(Settings(), FakeController(), gate, client_factory=lambda version=None: None)
     config = agent._live_config(None, "gemini-3.8-live")
     assert config.input_audio_transcription is not None and config.output_audio_transcription is not None
-    assert config.realtime_input_config.automatic_activity_detection.silence_duration_ms == 500
+    assert config.realtime_input_config.automatic_activity_detection.silence_duration_ms == 300
     assert "Voice session" in build_system_prompt(Settings())
     assert "Grid:" in build_system_prompt(Settings()) and "Grid:" not in build_system_prompt(Settings(grid_overlay=False))
     assert "taskbar" in build_system_prompt(Settings()) and "clicked_window" in build_system_prompt(Settings())
@@ -218,7 +218,7 @@ def test_launch_commands_tell_the_model_to_wait_for_the_window():
 
 def test_model_is_warned_when_the_screen_does_not_change():
     class Still(FakeController):
-        def capture_stable(self, stop):
+        def capture_stable(self, stop, before=None):
             self.captures += 1
             return Frame(b"jpeg", 100, 100, bytes([50]) * 1024)
 

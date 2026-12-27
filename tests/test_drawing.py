@@ -6,11 +6,11 @@ import time
 from PIL import Image
 import pytest
 
-from screenpilot.agent import executor as tool_executor
-from screenpilot.agent.declarations import build_tool
-from screenpilot.config import Settings
-from screenpilot.desktop.screen import ScreenController
-from screenpilot.security.consent import ConsentGate
+from glide.agent import executor as tool_executor
+from glide.agent.declarations import build_tool
+from glide.config import Settings
+from glide.desktop.screen import ScreenController
+from glide.security.consent import ConsentGate
 from test_tools import UiController, ui_executor
 from helpers import Recorder
 
@@ -29,19 +29,19 @@ def test_drawing_tools_follow_their_flags():
 
 
 def test_drawing_prompt_rules_follow_the_setting():
-    from screenpilot.agent.prompt import build_system_prompt
+    from glide.agent.prompt import build_system_prompt
 
     assert "Drawing:" in build_system_prompt(Settings(annotations=True))
     assert "Drawing:" not in build_system_prompt(Settings(annotations=False))
 
 
 def test_shape_builder_makes_round_circles_and_validates():
-    from screenpilot.drawing.model import build_shape
+    from glide.drawing.model import build_shape
 
     circle = build_shape({"shape": "circle", "x": 500, "y": 400, "width": 100, "color": "BLUE", "label": "Go"}, 2.0, 10.0, 8.0)
     assert circle["kind"] == "ellipse" and circle["w"] == 0.1 and abs(circle["h"] - 0.2) < 1e-9
     assert circle["color"] == "blue" and circle["duration"] == 8.0 and circle["label"] == "Go"
-    assert build_shape({"shape": "triangle", "x": 1, "y": 1}, 1.0, 0.0, 8.0)["error"]
+    assert build_shape({"shape": "blob", "x": 1, "y": 1}, 1.0, 0.0, 8.0)["error"]
     assert build_shape({"shape": "circle", "x": 1}, 1.0, 0.0, 8.0)["error"]
     assert build_shape({"shape": "arrow", "x": 1, "y": 1}, 1.0, 0.0, 8.0)["error"]
     arrow = build_shape({"shape": "arrow", "x": 100, "y": 100, "x2": 2000, "y2": -5, "duration_seconds": 0}, 1.0, 0.0, 8.0)
@@ -50,7 +50,7 @@ def test_shape_builder_makes_round_circles_and_validates():
 
 
 def test_text_and_highlight_builders():
-    from screenpilot.drawing.model import build_highlight, build_text, fade_factor, is_alive
+    from glide.drawing.model import build_highlight, build_text, fade_factor, is_alive
 
     card = build_text({"text": "  Hello   world ", "title": "Hi"}, 5.0, 10.0)
     assert card["text"] == "Hello world" and card["cx"] == 0.5 and card["cy"] == 0.15
@@ -65,8 +65,8 @@ def test_text_and_highlight_builders():
 
 
 def test_renderer_draws_shapes_and_cards_for_the_model():
-    from screenpilot.drawing.model import build_shape, build_text
-    from screenpilot.drawing.render import draw_items
+    from glide.drawing.model import build_shape, build_text
+    from glide.drawing.render import draw_items
 
     image = Image.new("RGB", (800, 600), (30, 30, 30))
     now = 50.0
@@ -83,7 +83,7 @@ def test_renderer_draws_shapes_and_cards_for_the_model():
 def test_controller_adds_drawings_to_the_frames_the_model_receives():
     import io
 
-    from screenpilot.drawing.model import build_shape
+    from glide.drawing.model import build_shape
 
     gate = ConsentGate()
     controller = ScreenController(Settings(grid_overlay=False), gate)
@@ -129,7 +129,7 @@ def test_draw_shape_tool_builds_an_item_and_never_needs_screen_access():
 def test_draw_tools_report_bad_arguments_and_missing_canvas():
     executor, _, gate = draw_executor()
     cb = Recorder(gate=gate)
-    bad = executor.execute("draw_shape", {"shape": "star", "x": 1, "y": 1}, cb, threading.Event())
+    bad = executor.execute("draw_shape", {"shape": "blob", "x": 1, "y": 1}, cb, threading.Event())
     assert bad.result["status"] == "error" and executor.canvas.commands == []
     executor.canvas = None
     missing = executor.execute("show_text", {"text": "hi"}, cb, threading.Event())
@@ -164,7 +164,7 @@ def test_highlight_element_uses_the_exact_control_rectangle(monkeypatch):
 
 
 def test_tictactoe_detects_wins_draws_and_illegal_moves():
-    from screenpilot.drawing.tictactoe import Game
+    from glide.drawing.tictactoe import Game
 
     game = Game("X", "user", "easy")
     for cell, mark in ((1, "X"), (4, "O"), (2, "X"), (5, "O")):
@@ -191,7 +191,7 @@ def test_tictactoe_detects_wins_draws_and_illegal_moves():
 def test_tictactoe_hard_engine_never_loses_and_medium_takes_wins():
     import random
 
-    from screenpilot.drawing.tictactoe import Game
+    from glide.drawing.tictactoe import Game
 
     rng = random.Random(7)
     for seed in range(60):
@@ -228,14 +228,14 @@ def qapp():
 
 
 def make_canvas(qapp, **overrides):
-    from screenpilot.drawing.canvas import AnnotationCanvas
+    from glide.drawing.canvas import AnnotationCanvas
 
     notes = []
     return AnnotationCanvas(Settings(**overrides), notes.append), notes
 
 
 def test_canvas_shows_items_and_hides_the_layer_when_they_expire_or_clear(qapp):
-    from screenpilot.drawing.model import build_shape
+    from glide.drawing.model import build_shape
 
     canvas, _ = make_canvas(qapp)
     item = build_shape({"shape": "circle", "x": 500, "y": 500}, 1.0, time.monotonic(), 0.05)
@@ -254,7 +254,7 @@ def test_canvas_shows_items_and_hides_the_layer_when_they_expire_or_clear(qapp):
 
 
 def test_canvas_runs_commands_from_other_threads(qapp):
-    from screenpilot.drawing.model import build_text
+    from glide.drawing.model import build_text
 
     canvas, _ = make_canvas(qapp)
     results = []

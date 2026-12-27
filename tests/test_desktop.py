@@ -6,20 +6,20 @@ import time
 from PIL import Image
 import pytest
 
-from screenpilot.agent.tools import describe_action
-from screenpilot.agent.tools import normalize_keys
-from screenpilot.config import Settings
-from screenpilot.desktop.commands import run_command
-from screenpilot.desktop.commands import truncate_middle
-from screenpilot.desktop.commands import unwrap_powershell
-from screenpilot.desktop.hotkeys import virtual_key
-from screenpilot.desktop.screen import Frame
-from screenpilot.desktop.screen import ScreenController
-from screenpilot.desktop.screen import frames_similar
-from screenpilot.desktop.screen import map_point
-from screenpilot.desktop.screen import pick_monitor
-from screenpilot.models import StopRequested
-from screenpilot.security.consent import ConsentGate
+from glide.agent.tools import describe_action
+from glide.agent.tools import normalize_keys
+from glide.config import Settings
+from glide.desktop.commands import run_command
+from glide.desktop.commands import truncate_middle
+from glide.desktop.commands import unwrap_powershell
+from glide.desktop.hotkeys import virtual_key
+from glide.desktop.screen import Frame
+from glide.desktop.screen import ScreenController
+from glide.desktop.screen import frames_similar
+from glide.desktop.screen import map_point
+from glide.desktop.screen import pick_monitor
+from glide.models import StopRequested
+from glide.security.consent import ConsentGate
 from helpers import shell_sleep
 
 
@@ -205,7 +205,7 @@ class ClickController(ScreenController):
 
 
 def make_clicker(monkeypatch, windows):
-    from screenpilot.desktop import screen as module
+    from glide.desktop import screen as module
 
     gate = ConsentGate()
     gate.grant()
@@ -262,7 +262,7 @@ class FastPG(FakePG):
 
 
 def speed_controller(monkeypatch):
-    from screenpilot.desktop import screen as module
+    from glide.desktop import screen as module
 
     gate = ConsentGate()
     gate.grant()
@@ -291,14 +291,14 @@ def test_fast_typing_writes_short_text_in_one_call_and_pastes_long_text(monkeypa
 
 
 def test_rms_level_scales_with_loudness():
-    from screenpilot.desktop.mic import rms_level
+    from glide.desktop.mic import rms_level
 
     assert rms_level(b"") == 0.0 and rms_level(b"\x00\x00" * 100) == 0.0
     assert 0.0 < rms_level(b"\x00\x10" * 100) < rms_level(b"\x00\x40" * 100) <= 1.0
 
 
 def test_end_of_speech_detector_finds_start_and_end():
-    from screenpilot.desktop.mic import EndOfSpeechDetector
+    from glide.desktop.mic import EndOfSpeechDetector
 
     detector = EndOfSpeechDetector(threshold=0.05, end_ms=300, start_ms=60)
     events = []
@@ -311,7 +311,7 @@ def test_end_of_speech_detector_finds_start_and_end():
 
 
 def test_end_of_speech_detector_ignores_short_blips_and_adapts_to_noise():
-    from screenpilot.desktop.mic import EndOfSpeechDetector
+    from glide.desktop.mic import EndOfSpeechDetector
 
     detector = EndOfSpeechDetector(threshold=0.02, end_ms=300, start_ms=100)
     assert detector.update(0.6, 0.0) == "" and detector.update(0.0, 30.0) == ""
@@ -345,7 +345,7 @@ def test_the_grid_leaves_space_between_its_lines():
 
 
 def test_linked_event_follows_its_parent():
-    from screenpilot.agent.session import LinkedEvent
+    from glide.agent.session import LinkedEvent
 
     parent = threading.Event()
     child = LinkedEvent(parent)

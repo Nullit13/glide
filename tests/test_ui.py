@@ -6,10 +6,10 @@ from dataclasses import asdict
 import pytest
 from PySide6.QtWidgets import QApplication
 
-from screenpilot import config
-from screenpilot.app import Application
-from screenpilot.config import Settings
-from screenpilot.models import AgentState
+from glide import config
+from glide.app import Application
+from glide.config import Settings
+from glide.models import AgentState
 
 
 @pytest.fixture(scope="module")
